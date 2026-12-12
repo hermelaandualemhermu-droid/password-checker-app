@@ -1,1 +1,48 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Security Checker</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; padding: 40px 20px; background-color: #f4f6f9; }
+    .box { background: white; padding: 25px; border-radius: 12px; max-width: 400px; margin: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    input { width: 90%; padding: 12px; font-size: 16px; border: 2px solid #ccc; border-radius: 8px; margin-top: 10px; }
+    p { font-weight: bold; margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h2>Password Strength Checker</h2>
+    <p style="font-weight: normal; color: #555;">Check your password security</p>
+    <input type="text" id="passwordInput" placeholder="Enter password...">
+    <p id="resultText">Result: Not checked yet</p>
+  </div>
+
+  <script>
+    const input = document.getElementById("passwordInput");
+    const result = document.getElementById("resultText");
+
+    input.addEventListener("input", function() {
+      const pass = input.value;
+      if (pass.length === 0) {
+        result.textContent = "Result: Not checked yet";
+        result.style.color = "black";
+      } else if (pass.length < 6) {
+        result.textContent = "Weak - Use at least 6 characters";
+        result.style.color = "red";
+      } else if (pass.length >= 8 && /[0-9]/.test(pass) && /[!@#$%^&*]/.test(pass)) {
+        result.textContent = "Strong - Very good password!";
+        result.style.color = "green";
+      } else {
+        result.textContent = "Medium - Add numbers & symbols (@,#,$)";
+        result.style.color = "orange";
+      }
+    });
+  </script>
+
+</body>
+  
+</html>
